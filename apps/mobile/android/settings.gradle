@@ -1,0 +1,22 @@
+// npm workspaces hoists @react-native/gradle-plugin to the monorepo
+// root's node_modules, not this app's own node_modules — the plain RN
+// CLI template's hardcoded "../node_modules/..." path only works for a
+// standalone (non-monorepo) app. Resolving it via `node -e require.resolve`
+// finds it correctly regardless of where npm/yarn/pnpm actually hoists it.
+// (Duplicated below rather than hoisted into a shared variable: Gradle
+// requires pluginManagement {} to be the first statement in this file,
+// before any variable declarations are allowed.)
+pluginManagement {
+  includeBuild(providers.exec {
+    workingDir(rootDir)
+    commandLine("node", "-e", "console.log(require('path').dirname(require.resolve('@react-native/gradle-plugin/package.json')))")
+  }.standardOutput.asText.get().trim())
+}
+plugins { id("com.facebook.react.settings") }
+extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
+rootProject.name = 'systems.keyvalue.ritual'
+include ':app'
+includeBuild(providers.exec {
+  workingDir(rootDir)
+  commandLine("node", "-e", "console.log(require('path').dirname(require.resolve('@react-native/gradle-plugin/package.json')))")
+}.standardOutput.asText.get().trim())

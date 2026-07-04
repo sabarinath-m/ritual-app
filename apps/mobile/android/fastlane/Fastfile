@@ -1,0 +1,39 @@
+# Fastlane lanes for Android — chosen over EAS Build/Submit because this
+# is a bare React Native CLI app, not an Expo-managed one (see
+# docs/adr/0003-fastlane-over-eas.md for the full reasoning).
+#
+# NOT run in this portfolio pass — needs a real keystore and a real Play
+# Console service-account JSON key, neither of which exist here. See
+# docs/release-checklist.md for exactly what a real deployment needs to
+# add before this lane can actually execute.
+
+default_platform(:android)
+
+platform :android do
+  desc "Build a debug APK — the lane this project's local verification actually exercises"
+  lane :debug do
+    gradle(
+      task: "assembleDebug",
+      project_dir: "."
+    )
+  end
+
+  desc "Build a release AAB and upload to the Play Console internal testing track"
+  lane :internal do
+    gradle(
+      task: "bundleRelease",
+      project_dir: ".",
+      properties: {
+        "android.injected.signing.store.file" => ENV["ANDROID_KEYSTORE_PATH"],
+        "android.injected.signing.store.password" => ENV["ANDROID_KEYSTORE_PASSWORD"],
+        "android.injected.signing.key.alias" => ENV["ANDROID_KEY_ALIAS"],
+        "android.injected.signing.key.password" => ENV["ANDROID_KEY_PASSWORD"],
+      }
+    )
+    upload_to_play_store(
+      track: "internal",
+      json_key: ENV["PLAY_STORE_JSON_KEY"],
+      aab: "app/build/outputs/bundle/release/app-release.aab"
+    )
+  end
+end
