@@ -1,0 +1,16 @@
+# Critical flow #1: create a habit, check in, see the streak update.
+# NOT run in this pass (no Maestro CLI / device in this sandbox — see
+# root README's verification-policy section). This is the flow
+# .github/workflows/e2e.yml would execute against a real emulator.
+appId: systems.keyvalue.ritual
+---
+- launchApp
+- tapOn: "+ Add habit"
+- tapOn:
+    id: "habit-name-input"
+- inputText: "Drink water"
+- tapOn: "Save habit"
+- assertVisible: "Drink water"
+- tapOn:
+    id: "check-in-circle"
+- assertVisible: "1"

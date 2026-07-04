@@ -1,0 +1,43 @@
+name: E2E (Maestro)
+
+# This is the workflow branch protection should require to actually gate
+# merges on E2E passing — see docs/release-checklist.md for the manual
+# GitHub settings step that turns this from "runs" into "blocks."
+#
+# NOT executed in this portfolio pass: it needs a real Android
+# emulator/CI runner and a built debug APK, neither of which this
+# sandbox's verification pass exercises through GitHub Actions itself
+# (see the root README's verification-policy section — this project's
+# actual APK build + flow walkthrough was done locally via adb instead).
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  e2e-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build debug APK
+        run: |
+          cd apps/mobile/android
+          ./gradlew assembleDebug
+
+      - name: Run Android emulator + Maestro flows
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          script: |
+            curl -Ls "https://get.maestro.mobile.dev" | bash
+            export PATH="$PATH:$HOME/.maestro/bin"
+            adb install -r apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
+            maestro test .maestro/

@@ -1,0 +1,19 @@
+# Critical flow #3: the stats screen, gated behind the statsScreenEnabled
+# feature flag — this flow also implicitly verifies the flag defaults to
+# "on" (see FeatureFlagProvider.tsx). NOT run in this pass — see
+# create-checkin-streak.yaml for why.
+appId: systems.keyvalue.ritual
+---
+- launchApp
+- tapOn: "+ Add habit"
+- tapOn:
+    id: "habit-name-input"
+- inputText: "Meditate"
+- tapOn: "Save habit"
+- tapOn:
+    id: "check-in-circle"
+- tapOn: "View stats"
+- assertVisible: "Meditate"
+- assertVisible: "Current"
+- assertVisible: "Longest"
+- assertVisible: "Completion"

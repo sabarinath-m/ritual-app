@@ -1,0 +1,14 @@
+# Critical flow #2: long-press a habit, confirm the delete alert, it's gone.
+# NOT run in this pass — see create-checkin-streak.yaml for why.
+appId: systems.keyvalue.ritual
+---
+- launchApp
+- tapOn: "+ Add habit"
+- tapOn:
+    id: "habit-name-input"
+- inputText: "Temporary habit"
+- tapOn: "Save habit"
+- assertVisible: "Temporary habit"
+- longPressOn: "Temporary habit"
+- tapOn: "Delete"
+- assertNotVisible: "Temporary habit"

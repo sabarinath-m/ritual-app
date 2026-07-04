@@ -1,0 +1,37 @@
+name: Release
+
+# Fires on merge to main. NOT executed in this pass — it needs real
+# signing credentials (Android keystore, iOS certs/provisioning) and
+# App Store Connect / Play Console API keys as repo secrets, none of
+# which exist for a portfolio project. See docs/release-checklist.md for
+# exactly what a real deployment would need to add here.
+on:
+  push:
+    branches: [main]
+
+jobs:
+  android-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fastlane — build + upload to internal track
+        working-directory: apps/mobile/android
+        run: bundle exec fastlane android internal
+        env:
+          # Would be real repo secrets in a live deployment:
+          PLAY_STORE_JSON_KEY: ${{ secrets.PLAY_STORE_JSON_KEY }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
