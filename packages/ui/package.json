@@ -1,0 +1,23 @@
+{
+  "name": "@ritual/ui",
+  "version": "0.0.1",
+  "private": true,
+  "main": "src/index.tsx",
+  "types": "src/index.tsx",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "@react-native/babel-preset": "0.86.0",
+    "@ritual/eslint-config": "*",
+    "@ritual/config-typescript": "*",
+    "@types/react": "^19.2.0",
+    "eslint": "^8.19.0",
+    "typescript": "^5.8.3"
+  }
+}

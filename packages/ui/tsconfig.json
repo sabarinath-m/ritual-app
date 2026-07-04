@@ -1,0 +1,4 @@
+{
+  "extends": "@ritual/config-typescript/react-native.json",
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}
