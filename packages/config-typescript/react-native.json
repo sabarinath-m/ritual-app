@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": ["@react-native/typescript-config", "./base.json"],
+  "compilerOptions": {
+    // @react-native/typescript-config lists "jest" here; none of this
+    // monorepo's packages ship a test suite (personal-project scope
+    // decision — see root README), so @types/jest is never installed.
+    "types": []
+  }
+}

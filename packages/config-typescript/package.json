@@ -1,0 +1,9 @@
+{
+  "name": "@ritual/config-typescript",
+  "version": "0.0.1",
+  "private": true,
+  "files": ["base.json", "react-native.json"],
+  "dependencies": {
+    "@react-native/typescript-config": "0.86.0"
+  }
+}

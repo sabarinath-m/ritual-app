@@ -1,0 +1,9 @@
+# Monorepo-wide — node.js
+node_modules/
+npm-debug.log
+
+# Turborepo
+.turbo/
+
+# OSX
+.DS_Store

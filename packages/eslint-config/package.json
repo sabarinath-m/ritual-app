@@ -1,0 +1,9 @@
+{
+  "name": "@ritual/eslint-config",
+  "version": "0.0.1",
+  "private": true,
+  "main": "react-native.js",
+  "dependencies": {
+    "@react-native/eslint-config": "0.86.0"
+  }
+}
